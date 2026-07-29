@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: exciting-chitra-7ce8854d6a-route
+  namespace: apps-release
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /eu-west-2-backstractelb-a2f053-coll-fb413f0924884c479753ed2c34b75a60
+      backendRefs:
+        - name: exciting-chitra-7ce8854d6a-srv
+          port: 80
